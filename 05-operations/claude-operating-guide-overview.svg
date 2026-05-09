@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">CLAUDE.md Operating Guide Overview</title>
+  <desc id="desc">Architecture-style diagram showing CLAUDE.md as repo-level operating guide for TASK Framework folders, workflow, agents, skills, knowledge, and verification.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f6f8fb; }
+      .panel { fill: #ffffff; stroke: #26364a; stroke-width: 2; rx: 18; }
+      .panel-soft { fill: #ffffff; stroke: #8ea1b8; stroke-width: 1.5; rx: 14; }
+      .root { fill: #17233a; stroke: #0b1220; stroke-width: 2; rx: 20; }
+      .topic { fill: #e8f1ff; stroke: #2f6fb3; }
+      .agent { fill: #edf8f3; stroke: #2f8f6a; }
+      .skill { fill: #fff4df; stroke: #c48324; }
+      .knowledge { fill: #f3ecff; stroke: #7a55c7; }
+      .ops { fill: #eef2f7; stroke: #53687d; }
+      .source { fill: #fff0f0; stroke: #bd4b4b; }
+      .text { font-family: "Segoe UI", Arial, sans-serif; fill: #17233a; }
+      .muted { fill: #58677a; font-size: 22px; }
+      .title { font-size: 42px; font-weight: 700; }
+      .subtitle { font-size: 22px; fill: #637085; }
+      .label { font-size: 26px; font-weight: 700; }
+      .small { font-size: 20px; fill: #35465a; }
+      .tiny { font-size: 17px; fill: #46566a; }
+      .root-text { fill: #ffffff; font-size: 30px; font-weight: 700; }
+      .root-small { fill: #d6dfeb; font-size: 20px; }
+      .arrow { stroke: #52667d; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .arrow-strong { stroke: #17233a; stroke-width: 4; fill: none; marker-end: url(#arrow-dark); }
+      .divider { stroke: #c6d1de; stroke-width: 2; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#52667d" />
+    </marker>
+    <marker id="arrow-dark" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#17233a" />
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#152238" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1600" height="1000" />
+
+  <text class="text title" x="80" y="82">CLAUDE.md Operating Guide</text>
+  <text class="text subtitle" x="80" y="118">Repo-level control plane for TASK Framework: Topics, Agents, Skills, Knowledge.</text>
+
+  <rect class="root" x="550" y="150" width="500" height="160" filter="url(#shadow)" />
+  <text class="text root-text" x="800" y="215" text-anchor="middle">CLAUDE.md</text>
+  <text class="text root-small" x="800" y="252" text-anchor="middle">Agent behavior contract</text>
+  <text class="text root-small" x="800" y="282" text-anchor="middle">Folder rules + workflow + verification</text>
+
+  <rect class="panel topic" x="80" y="190" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="110" y="238">T - Topics</text>
+  <text class="text small" x="110" y="278">01-topics/</text>
+  <text class="text tiny" x="110" y="308">Domain scope, methods,</text>
+  <text class="text tiny" x="110" y="332">accepted artifact types</text>
+
+  <rect class="panel agent" x="1220" y="190" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="1250" y="238">A - Agents</text>
+  <text class="text small" x="1250" y="278">02-agents/</text>
+  <text class="text tiny" x="1250" y="308">Role prompts, scope,</text>
+  <text class="text tiny" x="1250" y="332">output contracts</text>
+
+  <rect class="panel skill" x="80" y="430" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="110" y="478">S - Skills</text>
+  <text class="text small" x="110" y="518">03-skills/</text>
+  <text class="text tiny" x="110" y="548">PM judgment, quality bar,</text>
+  <text class="text tiny" x="110" y="572">review rubrics</text>
+
+  <rect class="panel knowledge" x="1220" y="430" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="1250" y="478">K - Knowledge</text>
+  <text class="text small" x="1250" y="518">04-knowledge/</text>
+  <text class="text tiny" x="1250" y="548">Reviewed product artifacts,</text>
+  <text class="text tiny" x="1250" y="572">Markdown and CSV</text>
+
+  <path class="arrow" d="M380 265 C445 265 470 220 550 220" />
+  <path class="arrow" d="M1050 220 C1130 220 1155 265 1220 265" />
+  <path class="arrow" d="M380 505 C455 505 470 280 550 280" />
+  <path class="arrow" d="M1050 280 C1130 280 1145 505 1220 505" />
+
+  <rect class="panel ops" x="480" y="410" width="640" height="210" filter="url(#shadow)" />
+  <text class="text label" x="800" y="462" text-anchor="middle">Default TASK Loop</text>
+  <line class="divider" x1="530" y1="488" x2="1070" y2="488" />
+  <text class="text small" x="535" y="532">1. Define topic</text>
+  <text class="text small" x="535" y="568">2. Pick or create agent</text>
+  <text class="text small" x="535" y="604">3. Apply skill rubric</text>
+  <text class="text small" x="820" y="532">4. Save reviewed output</text>
+  <text class="text small" x="820" y="568">5. Record process notes</text>
+  <text class="text small" x="820" y="604">6. Verify before done</text>
+
+  <path class="arrow-strong" d="M800 310 L800 410" />
+  <path class="arrow-strong" d="M1120 515 L1220 515" />
+  <path class="arrow-strong" d="M480 515 L380 515" />
+
+  <rect class="panel-soft source" x="80" y="710" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="110" y="758">Intake + Sources</text>
+  <text class="text small" x="110" y="798">00-inbox/</text>
+  <text class="text small" x="110" y="830">sources/</text>
+  <text class="text tiny" x="110" y="856">Raw notes and crawled refs</text>
+
+  <rect class="panel-soft ops" x="480" y="710" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="510" y="758">Operations</text>
+  <text class="text small" x="510" y="798">05-operations/</text>
+  <text class="text tiny" x="510" y="830">task-loop.md</text>
+  <text class="text tiny" x="510" y="856">run-log.md, lessons.md</text>
+
+  <rect class="panel-soft knowledge" x="820" y="710" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="850" y="758">Artifact Rules</text>
+  <text class="text small" x="850" y="798">kebab-case files</text>
+  <text class="text tiny" x="850" y="830">front matter from template</text>
+  <text class="text tiny" x="850" y="856">one artifact per file</text>
+
+  <rect class="panel-soft skill" x="1220" y="710" width="300" height="150" filter="url(#shadow)" />
+  <text class="text label" x="1250" y="758">Verification</text>
+  <text class="text small" x="1250" y="798">inspect changed files</text>
+  <text class="text tiny" x="1250" y="830">check TASK placement</text>
+  <text class="text tiny" x="1250" y="856">mention skipped checks</text>
+
+  <path class="arrow" d="M230 710 C230 650 560 650 620 620" />
+  <path class="arrow" d="M630 710 L700 620" />
+  <path class="arrow" d="M970 710 L900 620" />
+  <path class="arrow" d="M1370 710 C1370 650 1050 650 980 620" />
+
+  <rect class="panel-soft" x="480" y="900" width="640" height="48" />
+  <text class="text muted" x="800" y="931" text-anchor="middle">Goal: every agent run leaves clearer structure, better context, and reusable knowledge.</text>
+</svg>
